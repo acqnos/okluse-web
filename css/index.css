@@ -1,0 +1,221 @@
+:root {
+  /* Colors */
+  --color-white-100: #ffffff;
+  --color-gray-100: #aeaeae;
+  --color-black-100: #1d1d1e;
+  --color-black-200: #3a3a3a;
+  --color-red-100: #d73220;
+  --color-green-100: #05834e;
+  --color-blue-100: #3b63fb;
+
+  /* Font family */
+  --font-family-base: "Roboto", sans-serif;
+
+  /* Font sizes */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 1.75rem; /* 28px */
+  --font-size-4xl: 1.875rem; /* 30px */
+  --font-size-5xl: 2.125rem; /* 34px */
+
+  /* Font weights */
+  --font-weight-thin: 100;
+  --font-weight-extra-light: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+  --font-weight-black: 900;
+}
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: var(--color-black-100);
+  background-color: var(--color-white-100);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-black-100);
+  text-decoration: none;
+}
+
+label,
+input {
+  display: block;
+}
+
+/* Auth */
+.auth {
+  width: 100%;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.auth__brand {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.5px;
+  margin-top: 85px;
+}
+
+.auth__container {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth__header {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.auth__link {
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin-top: 20px;
+}
+
+.auth__link a {
+  color: var(--color-blue-100);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.auth__link a:hover {
+  text-decoration-thickness: 1.5px;
+}
+
+/* Form */
+.form {
+  font-family: var(--font-family-base);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.form__input {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  padding: 10px 15px;
+  width: 100%;
+  height: 40px;
+  outline: none;
+  border: 1px solid var(--color-gray-100);
+}
+
+.form__input:focus {
+  outline: 2px solid var(--color-black-100);
+  outline-offset: -1px;
+}
+
+.form__input--success:focus {
+  outline-color: var(--color-green-100);
+}
+
+.form__input--error:focus {
+  outline-color: var(--color-red-100);
+}
+
+.form__hint {
+  font-size: var(--font-size-xs);
+}
+
+.form__hint--visible {
+  display: block;
+}
+
+.form__hint--hidden {
+  display: none;
+}
+
+.form__hint--success {
+  color: var(--color-green-100);
+}
+
+.form__hint--error {
+  color: var(--color-red-100);
+}
+
+.form__button {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-white-100);
+  background-color: var(--color-black-100);
+  width: 100%;
+  height: 40px;
+  outline: none;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.form__button:hover {
+  background-color: var(--color-black-200);
+}
+
+.form__status {
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.form__status--visible {
+  display: block;
+}
+
+.form__status--hidden {
+  display: none;
+}
+
+.form__status--success {
+  color: var(--color-green-100);
+}
+
+.form__status--error {
+  color: var(--color-red-100);
+}
