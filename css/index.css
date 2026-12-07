@@ -162,7 +162,7 @@ input {
 }
 
 .form__hint {
-  font-size: var(--font-size-xs);
+  font-size: calc(var(--font-size-xs) + 1px);
 }
 
 .form__hint--visible {
