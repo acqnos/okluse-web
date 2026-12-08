@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/index.css" />
+
+    <title>Okluse - Complete sign up</title>
+  </head>
+  <body>
+    <!-- Auth -->
+    <main class="auth">
+      <!-- Auth brand -->
+      <a href="/index.html" class="auth__brand">Okluse</a>
+
+      <div class="auth__container">
+        <!-- Auth header -->
+        <h1 class="auth__header">Complete sign up</h1>
+
+        <!-- Form -->
+        <form id="form" class="form" novalidate>
+          <div class="form__fields">
+            <!-- New password -->
+            <div class="form__group">
+              <label for="password-input" class="form__label">Password</label>
+              <input
+                type="password"
+                name="password"
+                id="password-input"
+                class="form__input"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <p
+                id="password-input-hint"
+                class="form__hint form__hint--hidden"
+              ></p>
+            </div>
+
+            <!-- Re-enter password -->
+            <div class="form__group">
+              <label for="confirm-password-input" class="form__label"
+                >Confirm password</label
+              >
+              <input
+                type="password"
+                name="confirm-password"
+                id="confirm-password-input"
+                class="form__input"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+              />
+              <p
+                id="confirm-password-input-hint"
+                class="form__hint form__hint--hidden"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Form button -->
+          <div class="form__group">
+            <button type="submit" id="form-button" class="form__button">
+              Create account
+            </button>
+            <p id="form-status" class="form__status form__status--hidden"></p>
+          </div>
+        </form>
+
+        <!-- Auth link -->
+        <div class="auth__link">
+          Had a mistake? <a href="/pages/sign-up.html">Go back</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

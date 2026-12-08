@@ -223,6 +223,6 @@ input {
 /* MOBILE */
 @media (max-width: 430px) {
   .auth__container {
-    min-width: 90%;
+    max-width: 90%;
   }
 }
