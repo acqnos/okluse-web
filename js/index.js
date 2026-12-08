@@ -17,8 +17,8 @@ const formStatus = document.getElementById("form-status");
 
 /**
  * Displays input field hint.
- * @param {HTMLElement} input
- * @param {HTMLBodyElement} inputHint
+ * @param {HTMLInputElement} input
+ * @param {HTMLElement} inputHint
  * @param {string} message
  * @param {"success" | "error"} [type = "error"]
  * @returns {void}
@@ -42,7 +42,7 @@ const showInputHint = (input, inputHint, message, type = "error") => {
 
 /**
  * Removes input field hint and clears input state styling.
- * @param {HTMLElement} input
+ * @param {HTMLInputElement} input
  * @param {HTMLElement} inputHint
  * @returns {void}
  */
@@ -97,10 +97,10 @@ const hideFormStatus = (formStatus) => {
  * @param {HTMLInputElement} input
  * @param {HTMLElement} inputHint
  * @param {"email" | "password"} type
- * @param {"min" | "mid" | "full"} level
+ * @param {"min" | "full"} [level = "full"]
  * @returns {boolean}
  */
-const validateInput = (input, inputHint, type, level) => {
+const validateInput = (input, inputHint, type, level = "full") => {
   if (type === "email") {
     const trimmedEmail = input.value.trim();
 
@@ -109,16 +109,14 @@ const validateInput = (input, inputHint, type, level) => {
       return false;
     }
 
-    if (level === "mid" || level === "full") {
-      if (input.validity.typeMismatch) {
-        showInputHint(
-          input,
-          inputHint,
-          "Please provide a valid email address",
-          "error",
-        );
-        return false;
-      }
+    if (input.validity.typeMismatch) {
+      showInputHint(
+        input,
+        inputHint,
+        "Please provide a valid email address",
+        "error",
+      );
+      return false;
     }
 
     hideInputHint(input, inputHint);
@@ -134,15 +132,14 @@ const validateInput = (input, inputHint, type, level) => {
       return false;
     }
 
-    if (level === "mid" || level === "full") {
-      if (passwordLength < 8 || passwordLength > 30) {
-        showInputHint(
-          input,
-          inputHint,
-          "Password must be between 8 - 30 characters",
-        );
-        return false;
-      }
+    if (level === "full" && (passwordLength < 8 || passwordLength > 30)) {
+      showInputHint(
+        input,
+        inputHint,
+        "Password must be between 8 - 30 characters",
+        "error",
+      );
+      return false;
     }
 
     hideInputHint(input, inputHint);
@@ -158,28 +155,27 @@ let isPasswordTouched = false;
 // Email events handling.
 emailInput.addEventListener("blur", () => {
   isEmailTouched = true;
-  validateInput(emailInput, emailHint, "email", "mid");
+  validateInput(emailInput, emailHint, "email", "full");
 });
 
 emailInput.addEventListener("input", () => {
   if (!isEmailTouched) return;
-  isEmailTouched = true;
-  validateInput(emailInput, emailHint, "email", "mid");
+  validateInput(emailInput, emailHint, "email", "full");
 });
 
 // Password events handling.
 passwordInput.addEventListener("blur", () => {
   isPasswordTouched = true;
-  validateInput(passwordInput, passwordHint, "password", "mid");
+  validateInput(passwordInput, passwordHint, "password", "min");
 });
 
 passwordInput.addEventListener("input", () => {
   if (!isPasswordTouched) return;
-  validateInput(passwordInput, passwordHint, "password", "mid");
+  validateInput(passwordInput, passwordHint, "password", "min");
 });
 
 // Form events handler.
-form.addEventListener("submit", async (e) => {
+form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   hideFormStatus(formStatus);
@@ -207,10 +203,13 @@ form.addEventListener("submit", async (e) => {
   formButton.disabled = true;
 
   const email = emailInput.value.trim();
+  let isLoginSuccess = false;
 
+  // Backend simulation.
   try {
     localStorage.setItem("currentUser", JSON.stringify({ email }));
     showFormStatus(formStatus, "User logged in successfully.", "success");
+    isLoginSuccess = true;
   } catch (error) {
     console.error("Failed to save session:", error);
     showFormStatus(formStatus, "User logged in unsuccessfully.", "error");
@@ -218,10 +217,13 @@ form.addEventListener("submit", async (e) => {
     setTimeout(() => {
       formButton.disabled = false;
       hideFormStatus(formStatus);
-      emailInput.value = "";
       passwordInput.value = "";
-      hideInputHint(emailInput, emailHint);
       hideInputHint(passwordInput, passwordHint);
+
+      if (isLoginSuccess) {
+        emailInput.value = "";
+        hideInputHint(emailInput, emailHint);
+      }
     }, 2000);
   }
 });
