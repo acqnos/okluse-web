@@ -219,3 +219,10 @@ input {
 .form__status--error {
   color: var(--color-red-100);
 }
+
+/* MOBILE */
+@media (max-width: 430px) {
+  .auth__container {
+    min-width: 90%;
+  }
+}
