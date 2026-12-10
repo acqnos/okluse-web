@@ -79,11 +79,34 @@ export const hideFormStatus = (formStatus) => {
  * Validates input field's value.
  * @param {HTMLInputElement} input
  * @param {HTMLElement} inputHint
- * @param {"email" | "password"} type
+ * @param { "name" | "email" | "password"} type
  * @param {"min" | "full"} [level = "full"]
  * @returns {boolean}
  */
 export const validateInput = (input, inputHint, type, level = "full") => {
+  if (type === "name") {
+    const trimmedName = input.value.trim();
+    const nameLength = trimmedName.length;
+
+    if (input.validity.valueMissing || trimmedName === "") {
+      showInputHint(input, inputHint, "Name is required", "error");
+      return false;
+    }
+
+    if (level === "full" && (nameLength < 2 || nameLength > 60)) {
+      showInputHint(
+        input,
+        inputHint,
+        "Name must be between 2 - 60 characters",
+        "error",
+      );
+      return false;
+    }
+
+    hideInputHint(input, inputHint);
+    return true;
+  }
+
   if (type === "email") {
     const trimmedEmail = input.value.trim();
 
