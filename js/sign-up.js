@@ -1,4 +1,4 @@
-import { showInputHint, hideInputHint, validateInput } from "./utils.js";
+import { validateInput } from "./utils.js";
 
 const form = document.getElementById("form");
 const nameInput = document.getElementById("name-input");

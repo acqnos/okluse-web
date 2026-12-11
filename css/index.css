@@ -163,6 +163,7 @@ input {
 
 .form__hint {
   font-size: calc(var(--font-size-xs) + 1px);
+  font-weight: var(--font-weight-medium);
 }
 
 .form__hint--visible {
@@ -201,6 +202,7 @@ input {
 
 .form__status {
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   text-align: center;
 }
 
